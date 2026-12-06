@@ -20,7 +20,7 @@ jobs:
           POWERSHELL_TELEMETRY_OPTOUT: "1"
         run: |
           $source = "${{ github.workspace }}"
-          $destination = "C:\Users\junta\OneDrive\ドキュメント\GitHub"
+          $destination = "C:\Deploy\my-first-repo-splitj"
 
           New-Item -ItemType Directory -Force -Path $destination | Out-Null
 
