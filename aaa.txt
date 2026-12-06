@@ -1,0 +1,4 @@
+
+これはGitHub自動反映のテストです。
+Version 2
+developで変更しました。
