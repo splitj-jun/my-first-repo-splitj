@@ -1,0 +1,29 @@
+
+name: Deploy to OneDrive
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, Windows, X64]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy all files
+        shell: powershell
+        run: |
+          $source = "${{ github.workspace }}"
+          $destination = "C:\Users\junta\OneDrive\ドキュメント\GitHub"
+
+          New-Item -ItemType Directory -Force -Path $destination | Out-Null
+
+          Get-ChildItem -LiteralPath $source -Force |
+            Where-Object { $_.Name -ne ".git" } |
+            ForEach-Object {
+              Copy-Item -LiteralPath $_.FullName -Destination $destination -Recurse -Force
+            }
